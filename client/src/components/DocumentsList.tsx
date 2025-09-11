@@ -9,6 +9,30 @@ interface DocumentsListProps {
   onNavigateToScanner: () => void;
 }
 
+interface ExtractedInfoProps {
+  extracted: unknown;
+}
+
+function ExtractedInfo({ extracted }: ExtractedInfoProps) {
+  if (!extracted) return null;
+  
+  const data = extracted as Record<string, any>;
+  const holderName = data?.holderName || 'N/A';
+  const latitude = data?.latitude;
+  const longitude = data?.longitude;
+  
+  return (
+    <div className="text-xs text-muted-foreground border-t pt-2">
+      <div>Holder: {holderName}</div>
+      {latitude && longitude && (
+        <div>
+          Location: {parseFloat(String(latitude)).toFixed(4)}°N, {parseFloat(String(longitude)).toFixed(4)}°E
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function DocumentsList({ onNavigateToScanner }: DocumentsListProps) {
   const { data: documentsData, isLoading } = useQuery<{ documents: Document[] }>({
     queryKey: ['/api/documents'],
@@ -141,14 +165,7 @@ export default function DocumentsList({ onNavigateToScanner }: DocumentsListProp
                       </div>
                       
                       {document.extracted && (
-                        <div className="text-xs text-muted-foreground border-t pt-2">
-                          <div>Holder: {String((document.extracted as Record<string, any>)?.holderName || 'N/A')}</div>
-                          {(document.extracted as Record<string, any>)?.latitude && (document.extracted as Record<string, any>)?.longitude && (
-                            <div>
-                              Location: {parseFloat(String((document.extracted as Record<string, any>).latitude)).toFixed(4)}°N, {parseFloat(String((document.extracted as Record<string, any>).longitude)).toFixed(4)}°E
-                            </div>
-                          )}
-                        </div>
+                        <ExtractedInfo extracted={document.extracted} />
                       )}
                       
                       <div className="flex space-x-2 pt-2">

@@ -159,7 +159,7 @@ export default function MapGoogle() {
         >
           <Card className="overflow-hidden shadow-lg border-border relative">
             <LoadScript 
-              googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || ""}
+              googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ""}
               libraries={["places"]}
             >
               <GoogleMap
