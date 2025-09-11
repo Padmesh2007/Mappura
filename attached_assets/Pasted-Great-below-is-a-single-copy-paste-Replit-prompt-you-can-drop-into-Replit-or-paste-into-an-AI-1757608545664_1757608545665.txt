@@ -1,0 +1,258 @@
+Great — below is a **single copy-paste Replit prompt** you can drop into Replit (or paste into an AI code generator) to instantly create a polished FRA-Atlas project with **lots of animations** and an **exclusive animated login page**. It contains everything Replit needs: stack, dependencies, env vars, run commands, file layout, and a ready-to-use animated login React component (Framer Motion + Lottie).
+
+---
+
+## Replit project prompt — FRA Atlas (Animated UI + Animated Login + Google Maps)
+
+**Language / Template:** Node.js (fullstack) / React (Vite) frontend + small Express backend
+**Run command:** `bash -lc "cd backend && npm install && npm run dev & cd ../frontend && npm install && npm run dev"`
+**Environment variables (Replit secrets):**
+
+* `GOOGLE_MAPS_API_KEY` — (your Google Maps API key)
+* `JWT_SECRET` — any random string for auth demo
+
+**Description (one-liner for Replit):**
+Create a fullstack FRA-Atlas starter with animated forest theme, animated login screen (Framer Motion + Lottie), Tesseract OCR upload, Google Maps satellite mode, and a lightweight Express backend to accept uploads and store OCR text.
+
+---
+
+### Packages to install (auto in package.json)
+
+**Frontend**
+
+```
+react react-dom
+vite @vitejs/plugin-react
+tailwindcss postcss autoprefixer
+framer-motion lottie-web react-lottie-player
+@react-google-maps/api
+tesseract.js
+i18next react-i18next
+```
+
+**Backend**
+
+```
+express cors multer lowdb nanoid
+nodemon (dev)
+```
+
+---
+
+### File / folder structure (create these files)
+
+```
+/frontend
+  package.json
+  vite.config.js
+  index.html
+  src/
+    main.jsx
+    App.jsx
+    styles.css
+    i18n.js
+    components/
+      AnimatedLogin.jsx
+      Sidebar.jsx
+      Scanner.jsx
+      MapGoogle.jsx
+      Assistant.jsx
+/backend
+  package.json
+  index.js
+  uploads/   (empty)
+  db.json    (initial {documents:[],claims:[]})
+```
+
+---
+
+### Important run scripts
+
+**frontend/package.json**
+
+```json
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview"
+}
+```
+
+**backend/package.json**
+
+```json
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+}
+```
+
+---
+
+### Quick Replit instructions to paste into a new Replit
+
+1. Create new Replit → choose **Node.js** template.
+2. Add two folders: `frontend` and `backend`.
+3. Add files above (copy/paste).
+4. In Replit Secrets, add `GOOGLE_MAPS_API_KEY` and `JWT_SECRET`.
+5. Set the Run command to the one provided above.
+6. Start Replit — the project will install deps and run both backend and frontend. Open the frontend URL Replit exposes.
+
+---
+
+### Animated Login — copy-paste component (React + Framer Motion + Lottie)
+
+Create `frontend/src/components/AnimatedLogin.jsx` and paste this:
+
+```jsx
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import Lottie from "react-lottie-player";
+import forestAnim from "../assets/lottie-forest.json"; // add a lottie file to frontend/src/assets
+
+export default function AnimatedLogin({ onLogin }) {
+  const [email, setEmail] = useState("");
+  const [pw, setPw] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const container = { hidden: { opacity: 0, y: -20 }, visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.08 } } };
+  const item = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } };
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    // demo auth - call backend /auth or just simulate:
+    setTimeout(() => { setLoading(false); onLogin({ name: "Demo User", email }); }, 900);
+  }
+
+  return (
+    <div className="login-wrap" style={{ display: "flex", gap: 24, alignItems: "center", maxWidth: 980 }}>
+      <motion.div initial="hidden" animate="visible" variants={container} className="login-card">
+        <motion.h2 variants={item} style={{ margin: 0 }}>Welcome to FRA Atlas</motion.h2>
+        <motion.p variants={item}>Sign in to scan documents & map claims</motion.p>
+
+        <motion.form variants={container} onSubmit={handleSubmit} style={{ display: "grid", gap: 12 }}>
+          <motion.input variants={item} required placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} />
+          <motion.input variants={item} required placeholder="Password" value={pw} onChange={e=>setPw(e.target.value)} type="password" />
+          <motion.button variants={item} type="submit" style={{ padding: "10px 14px" }}>
+            {loading ? "Signing in..." : "Sign in"}
+          </motion.button>
+        </motion.form>
+
+        <motion.div variants={item} style={{ marginTop: 10 }}>
+          <small style={{ opacity: 0.8 }}>First time? Quick demo login available.</small>
+        </motion.div>
+      </motion.div>
+
+      <motion.div initial={{ opacity:0, scale:0.95 }} animate={{ opacity:1, scale:1 }} transition={{ delay:0.15 }} style={{ width: 320 }}>
+        <Lottie loop animationData={forestAnim} play style={{ width: 320, height: 320 }} />
+      </motion.div>
+    </div>
+  );
+}
+```
+
+**Notes:**
+
+* Put a `lottie-forest.json` file into `frontend/src/assets/` (free forest Lottie find on lottiefiles.com).
+* Style inputs with Tailwind or CSS in `styles.css` for crisp visual look.
+
+---
+
+### Minimal backend `index.js` (accept uploads and serve OCR results)
+
+Create `backend/index.js`:
+
+```js
+const express = require("express");
+const cors = require("cors");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const { Low } = require("lowdb");
+const { JSONFile } = require("lowdb/node");
+const { nanoid } = require("nanoid");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const UPLOAD_DIR = path.join(__dirname, "uploads");
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR);
+
+const adapter = new JSONFile(path.join(__dirname, "db.json"));
+const db = new Low(adapter);
+async function initDB(){ await db.read(); db.data ||= { documents: [], claims: [] }; await db.write(); }
+initDB();
+
+const storage = multer.diskStorage({
+  destination: (req,file,cb) => cb(null, UPLOAD_DIR),
+  filename: (req,file,cb) => cb(null, `${Date.now()}-${file.originalname}`)
+});
+const upload = multer({ storage });
+
+app.post("/api/documents/upload", upload.single("file"), async (req,res)=> {
+  await db.read();
+  const doc = { id: nanoid(), filename: req.file.filename, path:`/uploads/${req.file.filename}`, ocr_text:"", created_at: new Date().toISOString() };
+  db.data.documents.push(doc);
+  await db.write();
+  res.json({ ok:true, document: doc });
+});
+
+// endpoint to save OCR text (frontend does client-side OCR or you may add server OCR)
+app.post("/api/documents/:id/save-ocr", async (req,res) => {
+  const { id } = req.params;
+  const { ocr_text, extracted } = req.body;
+  await db.read();
+  const doc = db.data.documents.find(d=>d.id===id);
+  if(!doc) return res.status(404).json({ error:"not found" });
+  doc.ocr_text = ocr_text || "";
+  doc.extracted = extracted || null;
+  // optionally create claim if coords provided
+  if(extracted && typeof extracted.latitude === "number" && typeof extracted.longitude === "number") {
+    db.data.claims.push({ id:nanoid(), document_id:id, geom:{lat:extracted.latitude, lon:extracted.longitude}, holder_name: extracted.holder_name || "", created_at:new Date().toISOString() });
+  }
+  await db.write();
+  res.json({ ok:true, document: doc });
+});
+
+app.get("/api/documents", async (req,res)=> { await db.read(); res.json(db.data.documents); });
+app.get("/api/claims", async (req,res)=> { await db.read(); res.json(db.data.claims); });
+app.use("/uploads", express.static(UPLOAD_DIR));
+
+app.listen(4000, ()=> console.log("Backend running on http://localhost:4000"));
+```
+
+---
+
+### Frontend glue (App.jsx quick sketch)
+
+* Use `AnimatedLogin` as the landing. After login, show a dashboard with `Scanner`, `MapGoogle` (uses `@react-google-maps/api` and env `GOOGLE_MAPS_API_KEY`) and `Sidebar`.
+* `Scanner` uses Tesseract.js to extract text, then calls the backend `/api/documents/:id/save-ocr` with `{ocr_text, extracted:{latitude,longitude,holder_name}}`.
+* `MapGoogle` shows markers from `/api/claims` and supports manual lat/lon input + search box (Google Places Autocomplete).
+
+---
+
+### Extra animation tips
+
+* Use **Framer Motion** for page transitions, sidebar slide, and login micro-interactions.
+* Use **Lottie** for the animated assistant and forest art.
+* Add small CSS “leaf-fall” keyframes for subtle background animation.
+* Use `react-lottie-player` for easy playback control.
+
+---
+
+### Security & production notes (short)
+
+* Don’t commit `GOOGLE_MAPS_API_KEY` to Git — use Replit secrets.
+* For production, replace `lowdb` with PostgreSQL + PostGIS and move OCR to server-side paid API (Google Vision) for accuracy.
+* Use HTTPS and set a real `JWT_SECRET` for auth flows.
+
+---
+
+If you want, I can now:
+
+1. **Generate the exact complete Replit-ready repository** (all files + package.json + assets) as a ZIP.
+2. Or **paste a single full `App.jsx`** that wires AnimatedLogin → Scanner → Map → Sidebar so you can copy-paste into `frontend/src/App.jsx` and run immediately.
+
+Which would you like next?
