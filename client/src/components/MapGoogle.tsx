@@ -176,6 +176,13 @@ export default function MapGoogle() {
           });
         }
       });
+    } else {
+      // Handle case when Google Maps API is not available
+      toast({
+        title: "Search unavailable",
+        description: "Map search requires Google Maps API key configuration.",
+        variant: "destructive",
+      });
     }
   };
 

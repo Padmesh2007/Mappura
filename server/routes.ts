@@ -3,6 +3,7 @@ import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertDocumentSchema, insertClaimSchema } from "@shared/schema";
+import { z } from "zod";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -139,6 +140,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Claims routes
+  app.post("/api/claims", async (req, res) => {
+    try {
+      // Dedicated API input schema (not derived from insertClaimSchema)
+      const apiClaimInputSchema = z.object({
+        holderName: z.string().min(1),
+        latitude: z.coerce.number(),
+        longitude: z.coerce.number(),
+        area: z.string().optional(),
+        status: z.enum(["pending", "verified", "rejected"]).optional().default("pending"),
+      });
+      
+      const result = apiClaimInputSchema.safeParse(req.body);
+      console.log("API validation result:", result.success, result.success ? "PASSED" : result.error.flatten());
+      
+      if (!result.success) {
+        return res.status(400).json({ error: "Invalid claim data", details: result.error.flatten() });
+      }
+
+      const userId = "demo-user-id"; // In a real app, get from session/auth
+      const fullClaimData = {
+        ...result.data,
+        userId,
+        documentId: "demo-document-id", // For testing without real documents
+        status: result.data.status || "pending",
+      };
+
+      console.log("Full claim data before storage:", fullClaimData);
+      const claim = await storage.createClaim(fullClaimData);
+      console.log("Created claim successfully:", claim);
+      res.status(201).json({ claim });
+    } catch (error) {
+      console.error("Create claim error:", error);
+      res.status(500).json({ error: "Failed to create claim" });
+    }
+  });
+
   app.get("/api/claims", async (req, res) => {
     try {
       const claims = await storage.getAllClaims();
