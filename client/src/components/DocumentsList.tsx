@@ -13,11 +13,11 @@ interface ExtractedInfoProps {
   extracted: unknown;
 }
 
-function ExtractedInfo({ extracted }: ExtractedInfoProps) {
+function ExtractedInfo({ extracted }: ExtractedInfoProps): JSX.Element | null {
   if (!extracted) return null;
   
   const data = extracted as Record<string, any>;
-  const holderName = data?.holderName || 'N/A';
+  const holderName = String(data?.holderName || 'N/A');
   const latitude = data?.latitude;
   const longitude = data?.longitude;
   
@@ -164,9 +164,7 @@ export default function DocumentsList({ onNavigateToScanner }: DocumentsListProp
                         </span>
                       </div>
                       
-                      {document.extracted && (
-                        <ExtractedInfo extracted={document.extracted} />
-                      )}
+{document.extracted && <ExtractedInfo extracted={document.extracted} />}
                       
                       <div className="flex space-x-2 pt-2">
                         <Button

@@ -1,12 +1,13 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { GoogleMap, LoadScript, Marker, InfoWindow } from "@react-google-maps/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Claim } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
 
 const mapContainerStyle = {
   width: '100%',
@@ -26,11 +27,18 @@ const mapOptions = {
   fullscreenControl: true,
 };
 
+const libraries: ("places" | "geometry" | "drawing" | "visualization")[] = ["places"];
+
 export default function MapGoogle() {
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
-  const [mapType, setMapType] = useState<google.maps.MapTypeId>(google.maps.MapTypeId.ROADMAP);
+  const [mapType, setMapType] = useState("roadmap");
   const [searchValue, setSearchValue] = useState("");
+  const [userLocation, setUserLocation] = useState<{lat: number, lng: number} | null>(null);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+  const [realTimeUpdates, setRealTimeUpdates] = useState(true);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const { data: claimsData, isLoading } = useQuery<{ claims: Claim[] }>({
     queryKey: ['/api/claims'],
@@ -46,28 +54,129 @@ export default function MapGoogle() {
     setMap(null);
   }, []);
 
-  const toggleMapType = () => {
-    const newMapType = mapType === google.maps.MapTypeId.ROADMAP 
-      ? google.maps.MapTypeId.SATELLITE 
-      : google.maps.MapTypeId.ROADMAP;
+  // Real-time location tracking
+  useEffect(() => {
+    if (!realTimeUpdates) return;
     
+    const watchLocation = () => {
+      if (navigator.geolocation) {
+        const watchId = navigator.geolocation.watchPosition(
+          (position) => {
+            const newLocation = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude
+            };
+            setUserLocation(newLocation);
+            
+            if (map && !selectedClaim) {
+              map.panTo(newLocation);
+            }
+          },
+          (error) => {
+            console.warn('Geolocation error:', error);
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 5000,
+            maximumAge: 30000
+          }
+        );
+        
+        return () => navigator.geolocation.clearWatch(watchId);
+      }
+    };
+    
+    const cleanup = watchLocation();
+    return cleanup;
+  }, [map, realTimeUpdates, selectedClaim]);
+
+  // Real-time claims updates  
+  useEffect(() => {
+    if (!realTimeUpdates) return;
+    
+    const interval = setInterval(() => {
+      // Refetch claims data every 30 seconds for real-time updates
+      claimsData && window.location.pathname.includes('map') && queryClient.invalidateQueries({ queryKey: ['/api/claims'] });
+    }, 30000);
+    
+    return () => clearInterval(interval);
+  }, [realTimeUpdates]);
+
+  const getCurrentLocation = () => {
+    setIsLoadingLocation(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const location = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          setUserLocation(location);
+          if (map) {
+            map.panTo(location);
+            map.setZoom(15);
+          }
+          setIsLoadingLocation(false);
+          toast({
+            title: "Location found",
+            description: "Your current location has been marked on the map.",
+          });
+        },
+        (error) => {
+          setIsLoadingLocation(false);
+          toast({
+            title: "Location error",
+            description: "Unable to get your current location. Please check permissions.",
+            variant: "destructive",
+          });
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        }
+      );
+    } else {
+      setIsLoadingLocation(false);
+      toast({
+        title: "Geolocation not supported",
+        description: "Your browser doesn't support geolocation.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const toggleMapType = () => {
+    const newMapType = mapType === "roadmap" ? "satellite" : "roadmap";
     setMapType(newMapType);
     if (map) {
-      map.setMapTypeId(newMapType);
+      map.setMapTypeId(newMapType as google.maps.MapTypeId);
     }
   };
 
   const handleSearch = () => {
     if (!searchValue.trim() || !map) return;
 
-    const geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ address: searchValue }, (results, status) => {
-      if (status === 'OK' && results?.[0]) {
-        const location = results[0].geometry.location;
-        map.setCenter(location);
-        map.setZoom(15);
-      }
-    });
+    if (typeof google !== 'undefined' && google.maps && google.maps.Geocoder) {
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address: searchValue }, (results, status) => {
+        if (status === 'OK' && results?.[0]) {
+          const location = results[0].geometry.location;
+          map.setCenter(location);
+          map.setZoom(15);
+          toast({
+            title: "Location found",
+            description: `Found: ${results[0].formatted_address}`,
+          });
+        } else {
+          toast({
+            title: "Location not found",
+            description: "Please try a different search term.",
+            variant: "destructive",
+          });
+        }
+      });
+    }
   };
 
   const getMarkerColor = (status: string) => {
@@ -77,6 +186,18 @@ export default function MapGoogle() {
       case 'rejected': return '#EF4444'; // red
       default: return '#6366F1'; // blue
     }
+  };
+
+  const getMarkerIcon = (status: string) => {
+    const color = getMarkerColor(status);
+    return {
+      path: google.maps.SymbolPath.CIRCLE,
+      fillColor: color,
+      fillOpacity: 0.8,
+      strokeColor: '#FFFFFF',
+      strokeWeight: 2,
+      scale: 8,
+    };
   };
 
   if (isLoading) {
@@ -102,14 +223,38 @@ export default function MapGoogle() {
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-between flex-wrap gap-4"
         >
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-4 flex-wrap">
             <Button 
               onClick={toggleMapType}
               className="hover-lift ripple flex items-center space-x-2"
               data-testid="button-satellite-view"
             >
               <i className="fas fa-satellite" />
-              <span>{mapType === google.maps.MapTypeId.SATELLITE ? 'Map View' : 'Satellite View'}</span>
+              <span>{mapType === "satellite" ? 'Map View' : 'Satellite View'}</span>
+            </Button>
+            
+            <Button 
+              onClick={getCurrentLocation}
+              disabled={isLoadingLocation}
+              className="hover-lift ripple flex items-center space-x-2"
+              data-testid="button-current-location"
+            >
+              {isLoadingLocation ? (
+                <i className="fas fa-spinner fa-spin" />
+              ) : (
+                <i className="fas fa-location-arrow" />
+              )}
+              <span>My Location</span>
+            </Button>
+            
+            <Button 
+              onClick={() => setRealTimeUpdates(!realTimeUpdates)}
+              variant={realTimeUpdates ? "default" : "outline"}
+              className="hover-lift ripple flex items-center space-x-2"
+              data-testid="button-real-time"
+            >
+              <i className={`fas ${realTimeUpdates ? 'fa-pause' : 'fa-play'}`} />
+              <span>{realTimeUpdates ? 'Stop' : 'Start'} Live Updates</span>
             </Button>
             <Button 
               variant="secondary"
@@ -159,8 +304,10 @@ export default function MapGoogle() {
         >
           <Card className="overflow-hidden shadow-lg border-border relative">
             <LoadScript 
-              googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ""}
-              libraries={["places"]}
+              googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "demo-key"}
+              libraries={libraries}
+              onLoad={() => console.log('Google Maps script loaded')}
+              onError={(error) => console.error('Google Maps script error:', error)}
             >
               <GoogleMap
                 mapContainerStyle={mapContainerStyle}
@@ -170,25 +317,40 @@ export default function MapGoogle() {
                 onUnmount={onUnmount}
                 options={{
                   ...mapOptions,
-                  mapTypeId: mapType,
+                  mapTypeId: mapType as google.maps.MapTypeId,
                 }}
               >
-                {claims.map((claim) => (
+                {/* User's current location marker */}
+                {userLocation && (
                   <Marker
-                    key={claim.id}
-                    position={{ lat: claim.latitude, lng: claim.longitude }}
-                    onClick={() => setSelectedClaim(claim)}
+                    position={userLocation}
                     icon={{
                       path: google.maps.SymbolPath.CIRCLE,
-                      fillColor: getMarkerColor(claim.status),
-                      fillOpacity: 0.8,
+                      fillColor: '#4285F4',
+                      fillOpacity: 1,
                       strokeColor: '#FFFFFF',
-                      strokeWeight: 2,
-                      scale: 8,
+                      strokeWeight: 3,
+                      scale: 10,
                     }}
-                    animation={google.maps.Animation.DROP}
+                    title="Your Location"
+                    animation={google.maps.Animation.BOUNCE}
                   />
-                ))}
+                )}
+
+                {/* Claims markers with real-time updates */}
+                {claims.map((claim) => {
+                  const isRecent = new Date().getTime() - new Date(claim.createdAt).getTime() < 300000; // 5 minutes
+                  return (
+                    <Marker
+                      key={claim.id}
+                      position={{ lat: claim.latitude, lng: claim.longitude }}
+                      onClick={() => setSelectedClaim(claim)}
+                      icon={typeof google !== 'undefined' ? getMarkerIcon(claim.status) : undefined}
+                      animation={isRecent && typeof google !== 'undefined' ? google.maps.Animation.BOUNCE : undefined}
+                      title={`${claim.holderName} - ${claim.status}`}
+                    />
+                  );
+                })}
 
                 {selectedClaim && (
                   <InfoWindow
