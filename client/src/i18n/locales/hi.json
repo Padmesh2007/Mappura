@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "documentScanner": "दस्तावेज़ स्कैनर",
+    "forestMap": "वन मानचित्र",
+    "documents": "दस्तावेज़", 
+    "claims": "दावे",
+    "schemes": "सरकारी योजनाएं",
+    "dashboard": "डैशबोर्ड",
+    "analytics": "एनालिटिक्स",
+    "forum": "समुदायिक मंच",
+    "conflicts": "संघर्ष समाधान"
+  },
+  "auth": {
+    "welcome": "FRA एटलस में आपका स्वागत है",
+    "signIn": "दस्तावेज़ स्कैन करने और वन दावों को मैप करने के लिए साइन इन करें",
+    "email": "ईमेल पता",
+    "password": "पासवर्ड", 
+    "signInBtn": "साइन इन करें",
+    "firstTime": "पहली बार? परीक्षण के लिए डेमो क्रेडेंशियल काम करते हैं",
+    "loginSuccess": "लॉगिन सफल",
+    "loginFailed": "लॉगिन असफल"
+  },
+  "scanner": {
+    "title": "दस्तावेज़ स्कैनर",
+    "subtitle": "AI-संचालित OCR के साथ वन दस्तावेज़ अपलोड और स्कैन करें",
+    "dropText": "फ़ाइलें यहाँ छोड़ें या अपलोड करने के लिए क्लिक करें",
+    "supportText": "छवियों (PNG, JPG, GIF) और PDF दस्तावेज़ों के लिए समर्थन",
+    "processing": "दस्तावेज़ प्रसंस्करण...",
+    "extracting": "AI के साथ टेक्स्ट निकाला जा रहा है...",
+    "completed": "प्रसंस्करण पूरा हुआ!"
+  },
+  "map": {
+    "title": "वन मानचित्र",
+    "myLocation": "मेरा स्थान",
+    "liveUpdates": "लाइव अपडेट बंद करें",
+    "startUpdates": "लाइव अपडेट शुरू करें", 
+    "satelliteView": "उपग्रह दृश्य",
+    "mapView": "मानचित्र दृश्य",
+    "showAllClaims": "सभी दावे दिखाएं",
+    "searchLocation": "स्थान खोजें...",
+    "searchBtn": "खोजें",
+    "loading": "लोड हो रहा है...",
+    "locationFound": "स्थान मिला",
+    "locationNotFound": "स्थान नहीं मिला",
+    "gpsNotSupported": "GPS समर्थित नहीं है"
+  },
+  "schemes": {
+    "title": "सरकारी योजनाएं",
+    "subtitle": "केंद्र सरकार की कल्याणकारी और विकास योजनाओं का अन्वेषण करें",
+    "categories": {
+      "all": "सभी",
+      "agriculture": "कृषि",
+      "waterSanitation": "जल और स्वच्छता",
+      "employment": "रोजगार",
+      "housing": "आवास",
+      "livelihoods": "आजीविका",
+      "digitalInfrastructure": "डिजिटल इन्फ्रास्ट्रक्चर",
+      "forestRights": "वन अधिकार",
+      "infrastructure": "इन्फ्रास्ट्रक्चर", 
+      "insurance": "बीमा",
+      "integratedDevelopment": "एकीकृत विकास"
+    }
+  },
+  "dashboard": {
+    "title": "रीयल-टाइम डैशबोर्ड",
+    "subtitle": "लाइव प्रगति ट्रैकिंग और एनालिटिक्स",
+    "totalClaims": "कुल दावे",
+    "verifiedClaims": "सत्यापित दावे",
+    "pendingClaims": "लंबित दावे",
+    "rejectedClaims": "अस्वीकृत दावे",
+    "recentActivity": "हाल की गतिविधि",
+    "performanceMetrics": "प्रदर्शन मेट्रिक्स",
+    "monthlyStats": "मासिक आंकड़े"
+  },
+  "forum": {
+    "title": "समुदायिक मंच",
+    "subtitle": "सहकर्मी समर्थन और जानकारी साझाकरण",
+    "newPost": "नई पोस्ट",
+    "searchForum": "मंच खोजें...",
+    "categories": "श्रेणियां",
+    "trending": "ट्रेंडिंग विषय",
+    "recent": "हाल की पोस्ट"
+  },
+  "conflicts": {
+    "title": "संघर्ष समाधान केंद्र", 
+    "subtitle": "व्यवस्थित विवाद प्रबंधन",
+    "newCase": "नया मामला",
+    "activeCases": "सक्रिय मामले",
+    "resolvedCases": "हल किए गए मामले",
+    "pendingReview": "समीक्षा लंबित",
+    "escalated": "बढ़ाए गए"
+  },
+  "common": {
+    "save": "सेव करें",
+    "cancel": "रद्द करें",
+    "submit": "सबमिट करें",
+    "edit": "संपादित करें",
+    "delete": "हटाएं",
+    "view": "देखें",
+    "close": "बंद करें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफलता",
+    "language": "भाषा",
+    "offline": "ऑफ़लाइन मोड",
+    "online": "ऑनलाइन",
+    "retry": "फिर कोशिश करें"
+  },
+  "voice": {
+    "startRecording": "वॉयस इनपुट शुरू करें",
+    "stopRecording": "रिकॉर्डिंग बंद करें", 
+    "listening": "सुन रहा है...",
+    "processing": "भाषण प्रसंस्करण...",
+    "notSupported": "वॉयस इनपुट समर्थित नहीं है",
+    "permissionDenied": "माइक्रोफ़ोन अनुमति अस्वीकृत"
+  },
+  "ai": {
+    "processing": "AI प्रसंस्करण...",
+    "analyzing": "दस्तावेज़ का विश्लेषण...",
+    "extracting": "जानकारी निकाली जा रही है...",
+    "verifying": "स्वचालित सत्यापन प्रगति में...",
+    "completed": "AI विश्लेषण पूरा हुआ",
+    "confidence": "कॉन्फिडेंस स्कोर"
+  }
+}

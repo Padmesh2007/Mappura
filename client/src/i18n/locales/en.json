@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "documentScanner": "Document Scanner",
+    "forestMap": "Forest Map",
+    "documents": "Documents", 
+    "claims": "Claims",
+    "schemes": "Government Schemes",
+    "dashboard": "Dashboard",
+    "analytics": "Analytics",
+    "forum": "Community Forum",
+    "conflicts": "Conflict Resolution"
+  },
+  "auth": {
+    "welcome": "Welcome to FRA Atlas",
+    "signIn": "Sign in to scan documents & map forest claims",
+    "email": "Email Address",
+    "password": "Password", 
+    "signInBtn": "Sign In",
+    "firstTime": "First time? Demo credentials work for testing",
+    "loginSuccess": "Login successful",
+    "loginFailed": "Login failed"
+  },
+  "scanner": {
+    "title": "Document Scanner",
+    "subtitle": "Upload and scan forest documents with AI-powered OCR",
+    "dropText": "Drop files here or click to upload",
+    "supportText": "Support for images (PNG, JPG, GIF) and PDF documents",
+    "processing": "Processing document...",
+    "extracting": "Extracting text with AI...",
+    "completed": "Processing completed!"
+  },
+  "map": {
+    "title": "Forest Map",
+    "myLocation": "My Location",
+    "liveUpdates": "Stop Live Updates",
+    "startUpdates": "Start Live Updates", 
+    "satelliteView": "Satellite View",
+    "mapView": "Map View",
+    "showAllClaims": "Show All Claims",
+    "searchLocation": "Search location...",
+    "searchBtn": "Search",
+    "loading": "Loading...",
+    "locationFound": "Location found",
+    "locationNotFound": "Location not found",
+    "gpsNotSupported": "GPS not supported"
+  },
+  "schemes": {
+    "title": "Government Schemes",
+    "subtitle": "Explore central government welfare and development schemes",
+    "categories": {
+      "all": "All",
+      "agriculture": "Agriculture",
+      "waterSanitation": "Water & Sanitation",
+      "employment": "Employment",
+      "housing": "Housing",
+      "livelihoods": "Livelihoods",
+      "digitalInfrastructure": "Digital Infrastructure",
+      "forestRights": "Forest Rights",
+      "infrastructure": "Infrastructure", 
+      "insurance": "Insurance",
+      "integratedDevelopment": "Integrated Development"
+    }
+  },
+  "dashboard": {
+    "title": "Real-time Dashboard",
+    "subtitle": "Live progress tracking and analytics",
+    "totalClaims": "Total Claims",
+    "verifiedClaims": "Verified Claims",
+    "pendingClaims": "Pending Claims",
+    "rejectedClaims": "Rejected Claims",
+    "recentActivity": "Recent Activity",
+    "performanceMetrics": "Performance Metrics",
+    "monthlyStats": "Monthly Statistics"
+  },
+  "forum": {
+    "title": "Community Forum",
+    "subtitle": "Peer support and information sharing",
+    "newPost": "New Post",
+    "searchForum": "Search forum...",
+    "categories": "Categories",
+    "trending": "Trending Topics",
+    "recent": "Recent Posts"
+  },
+  "conflicts": {
+    "title": "Conflict Resolution Center", 
+    "subtitle": "Systematic dispute management",
+    "newCase": "New Case",
+    "activeCases": "Active Cases",
+    "resolvedCases": "Resolved Cases",
+    "pendingReview": "Pending Review",
+    "escalated": "Escalated"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "close": "Close",
+    "search": "Search",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "language": "Language",
+    "offline": "Offline Mode",
+    "online": "Online",
+    "retry": "Retry"
+  },
+  "voice": {
+    "startRecording": "Start Voice Input",
+    "stopRecording": "Stop Recording", 
+    "listening": "Listening...",
+    "processing": "Processing speech...",
+    "notSupported": "Voice input not supported",
+    "permissionDenied": "Microphone permission denied"
+  },
+  "ai": {
+    "processing": "AI Processing...",
+    "analyzing": "Analyzing document...",
+    "extracting": "Extracting information...",
+    "verifying": "Auto-verification in progress...",
+    "completed": "AI analysis completed",
+    "confidence": "Confidence Score"
+  }
+}

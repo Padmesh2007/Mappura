@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import AnimatedLogin from "./components/AnimatedLogin";
 import Dashboard from "./pages/dashboard";
 import BackgroundAnimation from "./components/BackgroundAnimation";
+import "./i18n"; // Initialize i18n
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);

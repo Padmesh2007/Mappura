@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 interface AnimatedSidebarProps {
   user: { id: string; name: string; email: string } | null;
@@ -38,12 +40,14 @@ export default function AnimatedSidebar({
     }
   };
 
+  const { t } = useTranslation();
+  
   const menuItems = [
-    { id: 'scanner', icon: 'fas fa-camera', label: 'Document Scanner' },
-    { id: 'map', icon: 'fas fa-map', label: 'Forest Map' },
-    { id: 'documents', icon: 'fas fa-folder', label: 'Documents' },
-    { id: 'claims', icon: 'fas fa-gavel', label: 'Claims' },
-    { id: 'schemes', icon: 'fas fa-landmark', label: 'Government Schemes' },
+    { id: 'scanner', icon: 'fas fa-camera', label: t('nav.documentScanner') },
+    { id: 'map', icon: 'fas fa-map', label: t('nav.forestMap') },
+    { id: 'documents', icon: 'fas fa-folder', label: t('nav.documents') },
+    { id: 'claims', icon: 'fas fa-gavel', label: t('nav.claims') },
+    { id: 'schemes', icon: 'fas fa-landmark', label: t('nav.schemes') },
   ];
 
   return (
@@ -98,6 +102,16 @@ export default function AnimatedSidebar({
           </motion.div>
         ))}
       </nav>
+
+      {/* Language Switcher */}
+      <motion.div 
+        className="px-4 py-2 border-t border-sidebar-border"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+      >
+        <LanguageSwitcher />
+      </motion.div>
 
       {/* User Profile */}
       <motion.div 
