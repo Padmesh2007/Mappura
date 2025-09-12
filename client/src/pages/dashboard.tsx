@@ -7,6 +7,7 @@ import DocumentsList from "../components/DocumentsList";
 import ClaimsList from "../components/ClaimsList";
 import Schemes from "./Schemes";
 import OfficialsDashboard from "./OfficialsDashboard";
+import CommunityForum from "./CommunityForum";
 import { Button } from "@/components/ui/button";
 
 interface DashboardProps {
@@ -46,7 +47,7 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
       case 'analytics':
         return <div className="p-6"><h2 className="text-2xl font-bold">Analytics - Coming Soon</h2></div>;
       case 'forum':
-        return <div className="p-6"><h2 className="text-2xl font-bold">Community Forum - Coming Soon</h2></div>;
+        return <CommunityForum />;
       case 'conflicts':
         return <div className="p-6"><h2 className="text-2xl font-bold">Conflict Resolution - Coming Soon</h2></div>;
       default:

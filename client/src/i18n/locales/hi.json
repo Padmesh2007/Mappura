@@ -114,7 +114,21 @@
     "searchForum": "मंच खोजें...",
     "categories": "श्रेणियां",
     "trending": "ट्रेंडिंग विषय",
-    "recent": "हाल की पोस्ट"
+    "recent": "हाल की पोस्ट",
+    "allPosts": "सभी पोस्ट",
+    "createNewPost": "नई पोस्ट बनाएं",
+    "createPostDescription": "समुदाय के साथ अपने प्रश्न, अनुभव या ज्ञान साझा करें",
+    "category": "श्रेणी",
+    "selectCategory": "एक श्रेणी चुनें",
+    "postTitle": "पोस्ट शीर्षक",
+    "enterTitle": "अपना पोस्ट शीर्षक दर्ज करें",
+    "postContent": "पोस्ट सामग्री",
+    "enterContent": "यहाँ अपनी पोस्ट की सामग्री लिखें...",
+    "postCreated": "पोस्ट सफलतापूर्वक बनाई गई!",
+    "postCreateFailed": "पोस्ट बनाने में असफल",
+    "replyCreated": "उत्तर सफलतापूर्वक पोस्ट किया गया!",
+    "replyCreateFailed": "उत्तर पोस्ट करने में असफल",
+    "saving": "सेव कर रहे हैं..."
   },
   "conflicts": {
     "title": "संघर्ष समाधान केंद्र", 

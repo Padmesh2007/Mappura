@@ -114,7 +114,21 @@
     "searchForum": "Search forum...",
     "categories": "Categories",
     "trending": "Trending Topics",
-    "recent": "Recent Posts"
+    "recent": "Recent Posts",
+    "allPosts": "All Posts",
+    "createNewPost": "Create New Post",
+    "createPostDescription": "Share your questions, experiences, or knowledge with the community",
+    "category": "Category",
+    "selectCategory": "Select a category",
+    "postTitle": "Post Title",
+    "enterTitle": "Enter your post title",
+    "postContent": "Post Content",
+    "enterContent": "Write your post content here...",
+    "postCreated": "Post created successfully!",
+    "postCreateFailed": "Failed to create post",
+    "replyCreated": "Reply posted successfully!",
+    "replyCreateFailed": "Failed to post reply",
+    "saving": "Saving..."
   },
   "conflicts": {
     "title": "Conflict Resolution Center", 

@@ -137,12 +137,12 @@ export default function OfficialsDashboard({ onNavigateToSection }: OfficialsDas
   });
 
   // Calculate KPIs from real data or use demo data
-  const totalClaims = claims?.claims?.length || 1090;
-  const verifiedClaims = claims?.claims?.filter((c: any) => c.status === 'verified').length || 750;
-  const pendingClaims = claims?.claims?.filter((c: any) => c.status === 'pending').length || 185;
-  const rejectedClaims = claims?.claims?.filter((c: any) => c.status === 'rejected').length || 60;
+  const totalClaims = (claims as any)?.claims?.length || 1090;
+  const verifiedClaims = (claims as any)?.claims?.filter((c: any) => c.status === 'verified').length || 750;
+  const pendingClaims = (claims as any)?.claims?.filter((c: any) => c.status === 'pending').length || 185;
+  const rejectedClaims = (claims as any)?.claims?.filter((c: any) => c.status === 'rejected').length || 60;
 
-  const totalDocuments = documents?.documents?.length || 892;
+  const totalDocuments = (documents as any)?.documents?.length || 892;
 
   const containerVariants = {
     hidden: { opacity: 0 },
