@@ -5,6 +5,7 @@ import Scanner from "../components/Scanner";
 import MapGoogle from "../components/MapGoogle";
 import DocumentsList from "../components/DocumentsList";
 import ClaimsList from "../components/ClaimsList";
+import Schemes from "./Schemes";
 import { Button } from "@/components/ui/button";
 
 interface DashboardProps {
@@ -20,6 +21,7 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
     map: 'Forest Map',
     documents: 'Documents',
     claims: 'Claims',
+    schemes: 'Government Schemes',
   };
 
   const renderActiveSection = () => {
@@ -32,6 +34,8 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
         return <DocumentsList onNavigateToScanner={() => setActiveSection('scanner')} />;
       case 'claims':
         return <ClaimsList onNavigateToMap={() => setActiveSection('map')} />;
+      case 'schemes':
+        return <Schemes />;
       default:
         return <Scanner onNavigateToMap={() => setActiveSection('map')} />;
     }

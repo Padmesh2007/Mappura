@@ -43,6 +43,7 @@ export default function AnimatedSidebar({
     { id: 'map', icon: 'fas fa-map', label: 'Forest Map' },
     { id: 'documents', icon: 'fas fa-folder', label: 'Documents' },
     { id: 'claims', icon: 'fas fa-gavel', label: 'Claims' },
+    { id: 'schemes', icon: 'fas fa-landmark', label: 'Government Schemes' },
   ];
 
   return (
