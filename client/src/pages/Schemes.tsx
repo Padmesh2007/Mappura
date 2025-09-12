@@ -112,7 +112,7 @@ const schemes: Scheme[] = [
     shortName: 'PMFBY',
     description: 'Crop insurance scheme providing financial support to farmers suffering crop loss due to unforeseen events',
     ministry: 'Ministry of Agriculture & Farmers Welfare',
-    category: 'Insurance',
+    category: 'Agriculture',
     color: 'from-teal-500 to-green-600',
     icon: 'fas fa-shield-alt'
   }
