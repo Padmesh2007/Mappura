@@ -48,6 +48,9 @@ export default function AnimatedSidebar({
     { id: 'documents', icon: 'fas fa-folder', label: t('nav.documents') },
     { id: 'claims', icon: 'fas fa-gavel', label: t('nav.claims') },
     { id: 'schemes', icon: 'fas fa-landmark', label: t('nav.schemes') },
+    { id: 'dashboard', icon: 'fas fa-tachometer-alt', label: t('nav.dashboard') },
+    { id: 'forum', icon: 'fas fa-comments', label: t('nav.forum') },
+    { id: 'conflicts', icon: 'fas fa-balance-scale', label: t('nav.conflicts') },
   ];
 
   return (

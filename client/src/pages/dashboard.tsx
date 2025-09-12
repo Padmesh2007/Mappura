@@ -6,6 +6,7 @@ import MapGoogle from "../components/MapGoogle";
 import DocumentsList from "../components/DocumentsList";
 import ClaimsList from "../components/ClaimsList";
 import Schemes from "./Schemes";
+import OfficialsDashboard from "./OfficialsDashboard";
 import { Button } from "@/components/ui/button";
 
 interface DashboardProps {
@@ -22,6 +23,10 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
     documents: 'Documents',
     claims: 'Claims',
     schemes: 'Government Schemes',
+    dashboard: 'Real-time Dashboard',
+    analytics: 'Analytics',
+    forum: 'Community Forum',
+    conflicts: 'Conflict Resolution',
   };
 
   const renderActiveSection = () => {
@@ -36,6 +41,14 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
         return <ClaimsList onNavigateToMap={() => setActiveSection('map')} />;
       case 'schemes':
         return <Schemes />;
+      case 'dashboard':
+        return <OfficialsDashboard onNavigateToSection={setActiveSection} />;
+      case 'analytics':
+        return <div className="p-6"><h2 className="text-2xl font-bold">Analytics - Coming Soon</h2></div>;
+      case 'forum':
+        return <div className="p-6"><h2 className="text-2xl font-bold">Community Forum - Coming Soon</h2></div>;
+      case 'conflicts':
+        return <div className="p-6"><h2 className="text-2xl font-bold">Conflict Resolution - Coming Soon</h2></div>;
       default:
         return <Scanner onNavigateToMap={() => setActiveSection('map')} />;
     }
